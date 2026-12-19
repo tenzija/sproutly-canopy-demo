@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103e32">
+  <meta name="description" content="An interactive Sproutly dashboard concept. A little care, a greener tomorrow.">
+  <title>Sproutly · A little more growing</title>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      try {
+        const saved = JSON.parse(localStorage.getItem('sproutly-canopy-concept-v1'));
+        root.dataset.theme = saved?.theme === 'night' ? 'night' : 'day';
+      } catch {}
+      document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'night' ? '#0c2d24' : '#e3eddf';
+      root.classList.add('intro-pending');
+      window.introFallback = setTimeout(function () { root.classList.remove('intro-pending'); }, 4000);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23103e32'/%3E%3Cpath d='M18 42C15 21 35 14 48 16c1 20-9 31-25 27M22 43l18-18' fill='none' stroke='%2399edc2' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="motion.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9 2 3 7 5 15s16 8 15-11Z"/><path d="M4 21 15 10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 3-7 8h3l-5 6h18l-5-6h3L12 3Zm0 14v4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11v10h16V11M12 7v14"/><rect x="2" y="7" width="20" height="4" rx="1"/><path d="M12 7H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7V4H5a3 3 0 0 0 0 6h16v10H5a3 3 0 0 1-3-3V7"/><path d="M21 12h-5v5h5M18 14.5h.01"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 3h18l1 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2l1-6ZM9 21v-7h6v7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13ZM9 16a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="wordmark" href="#overview" aria-label="Sproutly home">sproutly<span>✳</span></a>
+      <div class="workspace-label"><span class="status-dot"></span> YOUR GROWING WORLD</div>
+      <nav class="nav-list" id="primary-nav">
+        <span class="nav-current-indicator" aria-hidden="true"></span>
+        <button class="nav-item active" data-view="overview" aria-label="Overview" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>Overview</span><span class="nav-active-dot"></span></button>
+        <button class="nav-item" data-view="grove" aria-label="My grove"><svg class="icon"><use href="#i-tree"/></svg><span>My grove</span><span class="nav-number">12</span></button>
+        <button class="nav-item" data-view="journey" aria-label="My journey"><svg class="icon"><use href="#i-route"/></svg><span>My journey</span></button>
+        <button class="nav-item" data-action="tier" aria-label="Tier rewards"><svg class="icon"><use href="#i-gift"/></svg><span>Tier rewards</span><span class="tiny-dot"></span></button>
+        <button class="nav-item mobile-menu-button" data-action="more" aria-label="More navigation"><svg class="icon"><use href="#i-filter"/></svg><span>More</span></button>
+      </nav>
+      <p class="nav-caption">YOUR ECOSYSTEM</p>
+      <nav class="nav-list" aria-label="Ecosystem">
+        <button class="nav-item" data-action="wallet" aria-label="Wallet and staking"><svg class="icon"><use href="#i-wallet"/></svg><span>Wallet & staking</span></button>
+        <button class="nav-item" data-action="market" aria-label="Marketplace"><svg class="icon"><use href="#i-shop"/></svg><span>Marketplace</span><svg class="icon nav-external"><use href="#i-up-right"/></svg></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="season-note"><svg class="icon"><use href="#i-leaf"/></svg><span>ROOTS & BEGINNINGS</span><strong>Small actions.<br>Lasting change.</strong><p>Your next chapter starts<br>with a little care.</p><div class="season-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <button class="nav-item guide-button" data-action="guide"><svg class="icon"><use href="#i-info"/></svg><span>Explore this concept</span></button>
+        <button class="account" data-view="journey"><span class="avatar">M</span><span><strong>Milo’s world</strong><small>Community grower</small></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <header class="topbar">
+        <div class="breadcrumb"><span>My workspace</span><span>/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="concept-label"><span></span> CONCEPT DEMO</span>
+          <button class="xp-beacon" id="xp-anchor" data-action="tier" aria-label="Your experience: 2,450 XP"><svg class="icon"><use href="#i-spark"/></svg><span data-xp>2,450</span><small>XP</small></button>
+          <div class="theme-switch" role="group" aria-label="Appearance"><button data-theme-choice="day" aria-pressed="true"><svg class="icon"><use href="#i-sun"/></svg><span>Day</span></button><button data-theme-choice="night" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg><span>Night</span></button></div>
+          <button class="icon-button notification-button" data-action="notifications" aria-label="View activity"><svg class="icon"><use href="#i-bell"/></svg><i></i></button>
+          <span class="avatar top-avatar" aria-label="Milo">M</span>
+        </div>
+      </header>
+      <div class="page-intro"><div><p class="eyebrow">A LITTLE MORE GROWING, EVERY DAY</p><h1 id="page-heading">Your impact, growing<span>.</span></h1></div><span class="page-date"><svg class="icon"><use href="#i-sun"/></svg> Wednesday, 18 November</span></div>
+
+      <div id="overview-view" class="view-panel">
+        <div class="dashboard-grid">
+          <div class="main-column">
+            <section class="hero reveal" aria-label="Welcome to your grove">
+              <div class="hero-copy"><span class="hero-kicker"><span class="status-dot"></span> YOUR GROVE IS THRIVING</span><h2>Good things<br>grow <em>with you.</em></h2><p>A little care today. A greener tomorrow.<br>Let’s make room for something good.</p><button class="button button-mint" data-view="grove">Visit your grove <svg class="icon"><use href="#i-up-right"/></svg></button><div class="hero-community"><div class="avatar-stack"><img src="assets/001.png" alt=""><img src="assets/002.png" alt=""><img src="assets/003.png" alt=""></div><span>You’re growing with <strong>1,284 others</strong></span></div></div>
+              <div class="hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img src="assets/genesis-plot.png" alt="An illustrated island with a lush forest, river, mountains, and a small castle"><span class="floating-tag"><span class="mini-leaf"><svg class="icon"><use href="#i-leaf"/></svg></span><span><strong>Your own little ecosystem</strong><small>12 NFTrees. Endless possibility.</small></span></span></div>
+              <span class="hero-edition">SPROUTLY · SEASON 01</span>
+            </section>
+
+            <section class="stats-grid reveal" aria-label="Your growing impact">
+              <article class="stat-card"><div class="stat-label"><span>Your annual impact</span><svg class="icon"><use href="#i-leaf"/></svg></div><div class="stat-value"><span data-count="1248">1,248</span><span class="stat-unit">kg CO₂</span></div><div class="stat-foot"><span class="trend">↗ 12.8%</span><span>estimated absorption</span></div><span class="stat-decoration"></span></article>
+              <article class="stat-card"><div class="stat-label"><span>NFTrees growing</span><svg class="icon"><use href="#i-tree"/></svg></div><div class="stat-value"><span data-count="12">12</span><span class="stat-unit">NFTrees</span></div><div class="stat-foot"><span class="species-dots"><i></i><i></i><i></i></span><span>3 species, one happy grove</span></div></article>
+              <article class="stat-card xp-stat"><div class="stat-label"><span>Your experience</span><svg class="icon"><use href="#i-spark"/></svg></div><div class="stat-value"><span data-xp>2,450</span><span class="stat-unit">XP</span></div><div class="stat-foot"><span class="trend" id="xp-earned">+150 this week</span><span>keep on growing</span></div></article>
+            </section>
+
+            <div class="middle-grid">
+              <section class="card quests-card reveal"><div class="section-head"><div><p class="eyebrow">MAKE TODAY COUNT</p><h2>Little steps. Big impact.</h2></div><span class="soft-pill"><svg class="icon"><use href="#i-clock"/></svg> Daily quests</span></div><div class="quest-progress"><span id="quest-summary">0 of 3 complete</span><div id="quest-segments" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="quest-list" class="quest-list"></div><p class="card-bottom-note"><svg class="icon"><use href="#i-spark"/></svg> Complete today’s quests to reach your next tier.</p></section>
+
+              <section class="card impact-card reveal"><div class="section-head"><div><p class="eyebrow">A LITTLE BETTER EACH DAY</p><h2>Your week in green</h2></div><svg class="icon muted"><use href="#i-leaf"/></svg></div><div class="chart-summary"><strong id="chart-value">24.8 <span>kg CO₂</span></strong><span class="trend">↗ 12.8%</span></div><div class="chart-controls" role="group" aria-label="Impact period"><button data-period="week" aria-pressed="true">This week</button><button data-period="month" aria-pressed="false">This month</button></div><div id="impact-chart" class="impact-chart" aria-label="Sample carbon absorption by day"></div><div class="chart-footer"><span><i></i> Estimated absorption</span><button class="text-button" data-action="impact">See your impact <svg class="icon"><use href="#i-up-right"/></svg></button></div></section>
+            </div>
+
+            <section class="grove-preview reveal"><div class="section-head"><div><p class="eyebrow">ROOTED IN SOMETHING REAL</p><h2>A peek into your grove <span class="count-pill">12</span></h2></div><button class="text-button" data-view="grove">Explore all NFTrees <svg class="icon"><use href="#i-arrow"/></svg></button></div><div id="grove-preview-grid" class="grove-preview-grid"></div></section>
+          </div>
+
+          <aside class="right-column" aria-label="Progress and community">
+            <section class="tier-card reveal"><div class="section-head"><p class="eyebrow">YOUR NEXT CHAPTER</p><button class="small-icon-button" data-action="tier" aria-label="About your next tier"><svg class="icon"><use href="#i-info"/></svg></button></div><div class="badge-display"><div class="badge-orbit"></div><img src="assets/Badge_-_Biodiverse_Grove_RARE.png" alt="Biodiverse Grove leaf medal"></div><span class="rarity-label" id="tier-rarity">TIER 02 · RARE</span><h2>Biodiverse Grove</h2><p id="tier-copy">A little more growing.<br>A whole new chapter.</p><div class="tier-xp"><strong data-xp>2,450</strong><span>/ 2,800 XP</span></div><div id="tier-progress" class="progress-track" role="progressbar" aria-label="Progress to Biodiverse Grove" aria-valuemin="0" aria-valuemax="2800" aria-valuenow="2450"><span></span></div><p class="xp-remaining" id="xp-remaining"><strong>350 XP</strong> to your next tier</p><button class="button button-forest full-width" id="tier-button" data-action="tier">Discover your rewards <svg class="icon"><use href="#i-arrow"/></svg></button><div class="tier-perks"><span><svg class="icon"><use href="#i-medal"/></svg> New badge</span><span><svg class="icon"><use href="#i-spark"/></svg> Profile title</span></div></section>
+
+            <section class="card community-card reveal"><span class="soft-pill peach"><svg class="icon"><use href="#i-heart"/></svg> BETTER TOGETHER</span><h2>One community.<br>A thousand new roots.</h2><p>Help our community grow<br>1,000 NFTrees this season.</p><div class="community-total"><strong>846 <span>/ 1,000</span></strong><span>84.6%</span></div><div class="progress-track peach-progress"><span></span></div><div class="community-people"><div class="avatar-stack"><img src="assets/001.png" alt=""><img src="assets/002.png" alt=""><img src="assets/003.png" alt=""></div><span>Every grower counts.<br><strong>You’re one of them.</strong></span></div></section>
+
+            <section class="activity-card reveal"><div class="section-head"><h2>Fresh from the grove</h2><span class="live-dot"></span></div><div id="activity-list" class="activity-list"><div class="activity-row"><span class="activity-icon"><svg class="icon"><use href="#i-tree"/></svg></span><p><strong>Your grove grew to 12 NFTrees</strong><span>A little greener, together · 2h ago</span></p></div><div class="activity-row"><span class="activity-icon peach"><svg class="icon"><use href="#i-medal"/></svg></span><p><strong>A new milestone is in sight</strong><span>Biodiverse Grove is getting closer</span></p></div></div><button class="text-button" data-view="journey">See your journey <svg class="icon"><use href="#i-arrow"/></svg></button></section>
+          </aside>
+        </div>
+      </div>
+
+      <section id="grove-view" class="view-panel" hidden><div class="collection-banner"><div><p class="eyebrow">YOUR OWN LITTLE ECOSYSTEM</p><h2>Every tree has a story.<br><em>This one is yours.</em></h2><p>Meet the NFTrees putting down roots in your world.</p></div><div class="collection-totals"><strong>12<span>NFTrees</span></strong><strong>3<span>Species</span></strong><strong>1,248<span>kg CO₂ / year</span></strong></div></div><div class="collection-toolbar"><div class="filter-tabs" role="group" aria-label="Filter NFTrees"><button data-filter="all" aria-pressed="true">All NFTrees <span>12</span></button><button data-filter="fig" aria-pressed="false">Fig</button><button data-filter="baobab" aria-pressed="false">Baobab</button><button data-filter="banana" aria-pressed="false">Banana</button></div><span class="collection-sort"><svg class="icon"><use href="#i-filter"/></svg> Your growing collection</span></div><div id="collection-grid" class="collection-grid"></div><div class="collection-callout"><svg class="icon"><use href="#i-leaf"/></svg><div><strong>A grove worth coming back to.</strong><p>Open an NFTree to discover its story and complete your exploration quest.</p></div></div></section>
+
+      <section id="journey-view" class="view-panel" hidden><div class="journey-hero"><span class="journey-avatar">M</span><div><p class="eyebrow">MILO’S GROWING WORLD</p><h2>A story worth growing.</h2><p>Small beginnings. Meaningful milestones. This is your journey.</p></div><div class="journey-level"><svg class="icon"><use href="#i-leaf"/></svg><strong id="journey-tier">Community grower</strong><span data-xp>2,450</span><small>EXPERIENCE POINTS</small></div></div><div class="journey-grid"><section class="card"><div class="section-head"><h2>Your milestones</h2><span class="soft-pill">EVERY STEP COUNTS</span></div><div id="milestone-list" class="milestone-list"></div></section><section class="card achievement-card"><p class="eyebrow">COLLECT MOMENTS THAT MATTER</p><h2>A little recognition<br>for a lot of good.</h2><div class="achievement-badges"><div><img src="assets/Badge_-_Community_COMMON2.png" alt="Community grower badge"><strong>Community</strong><span>YOUR FIRST CHAPTER</span></div><div id="next-achievement" class="locked"><img src="assets/Badge_-_Biodiverse_Grove_RARE.png" alt="Biodiverse Grove badge"><strong>Biodiverse Grove</strong><span id="achievement-status">YOUR NEXT CHAPTER</span></div></div><button class="button button-forest full-width" data-action="tier">Explore tier rewards <svg class="icon"><use href="#i-arrow"/></svg></button></section></div></section>
+
+      <footer class="page-footer"><span><svg class="icon"><use href="#i-leaf"/></svg> A little care. A greener tomorrow.</span><span>Interactive concept · Sample data <button data-action="replay" class="reset-button"><svg class="icon"><use href="#i-spark"/></svg> Replay intro</button><button data-action="reset" class="reset-button"><svg class="icon"><use href="#i-reset"/></svg> Reset demo</button></span></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-heading"><div class="dialog-shell"><button class="dialog-close icon-button" data-action="close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button><div id="dialog-content"></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+  <div id="intro-screen" class="intro-screen" hidden>
+    <div class="intro-grain" aria-hidden="true"></div>
+    <div class="intro-halo" aria-hidden="true"></div>
+    <div class="intro-identity" aria-hidden="true"><div class="intro-leaf"><svg viewBox="0 0 48 48"><path d="M38 8C16 5 6 15 10 31s31 16 28-23Z"/><path d="M9 42 29 21"/></svg></div><span class="intro-wordmark">sproutly<span>✳</span></span><p class="intro-tagline">A little care. A greener tomorrow.</p></div>
+    <div class="intro-bottom"><span>YOUR WORLD IS GROWING</span><button type="button" id="skip-intro">Skip intro <span aria-hidden="true">↗</span></button></div>
+  </div>
+</body>
+</html>
